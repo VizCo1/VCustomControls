@@ -70,7 +70,6 @@ namespace VCustomComponents.Runtime
             PanelToRegion.TryGetValue(panelRenderer, out var regionElement);
             
             regionElement!.hierarchy.Add(viewElement);
-            //viewElement.style.flexGrow = 1; // Do this from a class instead!! TODO
             
             if (regionElement.panel == null) 
                 return;
