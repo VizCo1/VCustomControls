@@ -2,9 +2,17 @@
   "name": "com.vizcodev.vcustomcontrols",
   "version": "2.0.0",
   "displayName": "VCustomControls",
-  "description": "Collection of UI Toolkit custom controls.\n \n*IMPORTANT*\nDoTween is needed to have full access to the package.",
+  "description": "Collection of UI Toolkit custom controls, plus a source generator for typed access to UXML elements. ScrollViewAnimated requires DoTween.",
   "unity": "6000.7",
   "unityRelease": "0f1",
+  "license": "Unlicense",
+  "keywords": [
+    "ui toolkit",
+    "uitk",
+    "ui",
+    "custom controls",
+    "source generator"
+  ],
   "author": {
     "name": "VizCoDev",
     "email": "vizcodev@gmail.com",
@@ -12,8 +20,8 @@
   },
   "samples": [
     {
-      "displayName": "Custom components examples and lobby",
-      "description": "Contains an example for each custom component, and a lobby where you can play around with them in runtime",
+      "displayName": "Custom control examples and lobby",
+      "description": "Contains an example for each custom control, and a lobby where you can try them out at runtime.",
       "path": "Samples~"
     }
   ]
