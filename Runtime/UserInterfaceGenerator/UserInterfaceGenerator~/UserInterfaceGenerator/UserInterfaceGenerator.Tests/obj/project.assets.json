@@ -8120,11 +8120,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
+      "projectUniqueName": "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
       "projectName": "UserInterfaceGenerator.Tests",
-      "projectPath": "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
+      "projectPath": "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
       "packagesPath": "C:\\Users\\Víctor\\.nuget\\packages\\",
-      "outputPath": "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\obj\\",
+      "outputPath": "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -8144,8 +8144,8 @@
           "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator\\UserInterfaceGenerator.csproj": {
-              "projectPath": "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator\\UserInterfaceGenerator.csproj"
+            "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator\\UserInterfaceGenerator.csproj": {
+              "projectPath": "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator\\UserInterfaceGenerator.csproj"
             }
           }
         }
@@ -8160,7 +8160,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -8200,15 +8200,15 @@
         "downloadDependencies": [
           {
             "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[8.0.33, 8.0.33]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.NETCore.App.Ref",
-            "version": "[8.0.33, 8.0.33]"
+            "version": "[8.0.34, 8.0.34]"
           },
           {
             "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[8.0.33, 8.0.33]"
+            "version": "[8.0.34, 8.0.34]"
           }
         ],
         "frameworkReferences": {
@@ -8216,7 +8216,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

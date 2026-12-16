@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "cJNhTx+KDCQ=",
+  "dgSpecHash": "4ANgb4Pztrk=",
   "success": true,
-  "projectFilePath": "C:\\ProyectosPersonales\\Unity\\VCustomControl\\Assets\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
+  "projectFilePath": "C:\\ProyectosPersonales\\Unity\\VCustomControls\\Runtime\\UserInterfaceGenerator\\UserInterfaceGenerator~\\UserInterfaceGenerator\\UserInterfaceGenerator.Tests\\UserInterfaceGenerator.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Víctor\\.nuget\\packages\\diffplex\\1.5.0\\diffplex.1.5.0.nupkg.sha512",
     "C:\\Users\\Víctor\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
@@ -138,9 +138,9 @@
     "C:\\Users\\Víctor\\.nuget\\packages\\xunit.extensibility.core\\2.4.2\\xunit.extensibility.core.2.4.2.nupkg.sha512",
     "C:\\Users\\Víctor\\.nuget\\packages\\xunit.extensibility.execution\\2.4.2\\xunit.extensibility.execution.2.4.2.nupkg.sha512",
     "C:\\Users\\Víctor\\.nuget\\packages\\xunit.runner.visualstudio\\2.4.5\\xunit.runner.visualstudio.2.4.5.nupkg.sha512",
-    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.33\\microsoft.windowsdesktop.app.ref.8.0.33.nupkg.sha512",
-    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.33\\microsoft.netcore.app.ref.8.0.33.nupkg.sha512",
-    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.33\\microsoft.aspnetcore.app.ref.8.0.33.nupkg.sha512"
+    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\Víctor\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }
