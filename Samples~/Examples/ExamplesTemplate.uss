@@ -522,3 +522,7 @@
 .region {
     flex-grow: 1;
 }
+
+.region > * {
+    flex-grow: 1;
+}

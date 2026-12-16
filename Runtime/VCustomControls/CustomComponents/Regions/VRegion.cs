@@ -37,35 +37,24 @@ namespace VCustomComponents.Runtime
             
             if (!VisualTreeAssetPrefab)
                 return;
-
+            
             // We want to add the view in AttachToPanel, but we have to wait 1 frame
             schedule.Execute(AddViewDelayed);
         }
-
+        
         private void AddViewDelayed()
         {
             VRegionManager.AddRegionView(VisualTreeAssetPrefab, this);
         }
-
+        
         private bool IsEditorOrPreview()
         {
 #if UNITY_EDITOR
             var rootName = panel?.visualTree?.name;
-            if (!Application.isPlaying || panel?.contextType == ContextType.Editor || (rootName != null && rootName.Contains("unity-panel")))
-                return true;
-            
-            // When selecting a prefab with a PanelRendererComponent it triggers undesired callbacks because it adds temporary elements to the hierarchy
-            // var currentParent = parent;
-            // while (currentParent != null)
-            // {
-            //     var currentParentName = currentParent.name;
-            //     if (currentParentName.Contains("(Clone)") && currentParent.ClassListContains("unity-ui-document__root"))
-            //         return true;
-            //     
-            //     currentParent = currentParent.parent;
-            // }
-#endif
+            return !Application.isPlaying || panel?.contextType == ContextType.Editor || rootName != null && rootName.Contains("unity-panel");
+#else
             return false;
+#endif
         }
     }
 }

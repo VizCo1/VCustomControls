@@ -26,7 +26,7 @@ namespace VCustomComponents.Runtime
         {
             if (!panelRenderer)
                 throw new Exception("panelRenderer cannot be null");
-                
+            
             if (Views.TryAdd(panelRenderer.visualTreeAsset, panelRenderer.transform))
                 return;
             
@@ -68,9 +68,9 @@ namespace VCustomComponents.Runtime
             panelRenderer.UnregisterUIReloadCallback(OnUIReload);
             
             PanelToRegion.TryGetValue(panelRenderer, out var regionElement);
-
+            
             regionElement!.hierarchy.Add(viewElement);
-            viewElement.style.flexGrow = 1; // Do this from a class instead!! TODO
+            //viewElement.style.flexGrow = 1; // Do this from a class instead!! TODO
             
             if (regionElement.panel == null) 
                 return;
