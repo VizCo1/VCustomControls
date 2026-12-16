@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="ExamplesTabView" src="project://database/Assets/Samples/Examples/ExamplesTabView.uxml?fileID=9197481963319205126&amp;guid=399537c2bfb4d2a499ce312e7294b9ef&amp;type=3#ExamplesTabView"/>
+    <ui:Template name="ExamplesTemplate" src="project://database/Assets/Samples/Examples/ExamplesTemplate.uxml?fileID=9197481963319205126&amp;guid=9a93183587d0ae745bba6f7c2b9b7ce2&amp;type=3#ExamplesTemplate"/>
+    <Style src="project://database/Assets/Samples/Examples/ScrollViewInfinite/ScrollViewInfinite.uss?fileID=7433441132597879392&amp;guid=112d9514f2a9f034185e98c060a747c8&amp;type=3#ScrollViewInfinite"/>
+    <ui:Instance template="ExamplesTemplate" name="_ScrollViewInfiniteExample" class="examples-template-instance">
+        <AttributeOverrides element-name="DescriptionLabel" text="This custom controll allows a ScrollView to be infinite. But it will not behave properly with too few elements."/>
+        <AttributeOverrides element-name="TitleLabel" text="VScrollViewInfinite"/>
+        <ui:Instance template="ExamplesTabView" name="ExamplesTabViewContainer" class="examples-template-instance">
+            <ui:Tab label="Vertical" name="ScrolViewInfiniteVerticalTab">
+                <VCustomComponents.Runtime.VRegion name="_VRegionVertical" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/ScrollViewInfinite/ScrollViewInfiniteVertical.prefab?fileID=6055075855631723053&amp;guid=3a917e42c0d42d5438b3065f5bbc0d85&amp;type=3#ScrollViewInfiniteVertical"/>
+            </ui:Tab>
+            <ui:Tab label="Horizontal" name="ScrollViewInfiniteHorizontalTab">
+                <VCustomComponents.Runtime.VRegion name="_VRegionHorizontal" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/ScrollViewInfinite/ScrollViewInfiniteHorizontal.prefab?fileID=6055075855631723053&amp;guid=7f544992520b1ba41bd9492bf6ddaee3&amp;type=3#ScrollViewInfiniteHorizontal"/>
+            </ui:Tab>
+        </ui:Instance>
+    </ui:Instance>
+</ui:UXML>

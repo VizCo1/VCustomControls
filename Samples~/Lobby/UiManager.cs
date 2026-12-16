@@ -1,17 +1,23 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
+using VCustomComponents.Runtime;
 
-namespace VCustomComponents.Runtime
+namespace Samples
 {
-    public class UiManager : MonoBehaviour
+    public class UIManager : MonoBehaviour
     {
+        private const string ViewRootName = "ViewRoot";
+        
         [SerializeField]
-        private ViewContainer _viewContainer;
+        private ViewContainer viewContainer;
         
-        public static UiManager Instance { get; private set; }
+        public static UIManager Instance { get; private set; }
         
-        private Stack<ViewBase> _viewStack;
-
+        private Transform _viewRoot;
+        private Stack<BaseView> _viewStack;
+        
         private void Awake()
         {
             if (Instance)
@@ -21,46 +27,69 @@ namespace VCustomComponents.Runtime
             
             DontDestroyOnLoad(this);
             
-            _viewStack = new Stack<ViewBase>();
-        }
-
-        public void PushDocument<T>() where T : ViewBase
-        {
-            if (_viewStack.TryPeek(out var previousView))
+            _viewStack = new Stack<BaseView>();
+            
+            var views = GetComponentsInChildren<PanelRenderer>(true);
+            foreach (var view in views)
             {
-                previousView.Root.SetDisplay(false);
+                view.transform.SetParent(GetViewParent());    
             }
             
-            var view = _viewContainer.GetView<T>();
-            
-            var viewBase = Instantiate(view, transform);
-            _viewStack.Push(viewBase);
-        }
-
-        public void PushDocument(int viewIndex)
-        {
-            if (_viewStack.TryPeek(out var previousView))
-            {
-                previousView.Root.SetDisplay(false);
-            }
-            
-            var view = _viewContainer.Views[viewIndex];
-
-            var viewBase = Instantiate(view, transform);
-            _viewStack.Push(viewBase);
+            VRegionManager.Init(views);
         }
         
-        public void PopDocument()
+        public void PushView<T>() where T : BaseView => PushView(viewContainer.GetView<T>());
+        public void PushView(Type viewType)
+        {
+            if (!typeof(BaseView).IsAssignableFrom(viewType))
+            {
+                Debug.LogError($"{viewType} does not inherit from {nameof(BaseView)}");
+                return;
+            }
+            
+            PushView(viewContainer.GetView(viewType));
+        }
+        
+        private void PushView(BaseView prefab)
+        {
+            if (_viewStack.TryPeek(out var previousView))
+                previousView.RootElement.SetDisplay(false);
+            
+            var viewBase = Instantiate(prefab, GetViewParent());
+            _viewStack.Push(viewBase);
+            
+            VRegionManager.AddView(viewBase.GetComponent<PanelRenderer>());
+        }
+        
+        public bool TryPopView(BaseView view)
+        {
+            if (!_viewStack.TryPeek(out var top) || top != view)
+                return false;
+            
+            return PopTopView();
+        }
+        
+        public bool PopTopView()
         {
             if (!_viewStack.TryPop(out var view))
-                return;
+                return false;
+            
+            if (_viewStack.TryPeek(out var currentView))
+                currentView.RootElement.SetDisplay(true);
+            
+            VRegionManager.RemoveView(view.GetComponent<PanelRenderer>());
             
             Destroy(view.gameObject);
             
-            if (_viewStack.TryPeek(out var currentView))
-            {
-                currentView.Root.SetDisplay(true);
-            }
+            return true;
+        }
+        
+        private Transform GetViewParent()
+        {
+            if (!_viewRoot)
+                _viewRoot = new GameObject(ViewRootName).transform;
+            
+            return _viewRoot;
         }
     }
 }

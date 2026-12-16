@@ -1,45 +1,31 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UserInterfaceGenerator.Runtime;
 
-namespace VCustomComponents.Runtime
+namespace Samples
 {
-    public class Spinner : ViewBase
+    public class Spinner : BaseView<SpinnerElements>
     {
-        private const string ButtonContainer1Name = "ExamplesButtonContainer1";
-        private const string ButtonContainer2Name = "ExamplesButtonContainer2";
+        protected override void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement)
+        {
+            Elements.SpeedSliderContainer.ExamplesSlider.value = Elements.VSpinner.Speed;
+            
+            Elements.VSpinner.RegisterValueChangedCallback(OnSpinnerValueChanged);
+            Elements.SpeedSliderContainer.ExamplesSlider.RegisterValueChangedCallback(OnSliderValueChanged);
+            Elements.ToggleSpinnerButtonContainer.ExamplesButton.clicked += OnButtonToggleClicked;
+            Elements.ResetRotationButtonContainer.ExamplesButton.clicked += OnButtonResetClicked;
+            Elements.ExampleSpinner.BackButtonContainer.ExamplesButton.clicked += RemoveView;
+        }
         
-        private VSpinner _spinner;
-        private Button _buttonToggle;
-        private Button _buttonReset;
-        private Slider _slider;
-
-        protected override void Start()
+        protected void OnDestroy()
         {
-            base.Start();
-            
-            _spinner = Root.Q<VSpinner>();
-            _slider = Root.Q<Slider>();
-            _buttonToggle = (Button)Root.Q(ButtonContainer1Name)[0];
-            _buttonReset = (Button)Root.Q(ButtonContainer2Name)[0];
-
-            _slider.value = _spinner.Speed;
-            
-            _spinner.RegisterValueChangedCallback(OnSpinnerValueChanged);
-            _slider.RegisterValueChangedCallback(OnSliderValueChanged);
-            _buttonToggle.clicked += OnButtonToggleClicked;
-            _buttonReset.clicked += OnButtonResetClicked;
+            Elements.VSpinner.UnregisterValueChangedCallback(OnSpinnerValueChanged);
+            Elements.SpeedSliderContainer.ExamplesSlider.UnregisterValueChangedCallback(OnSliderValueChanged);
+            Elements.ToggleSpinnerButtonContainer.ExamplesButton.clicked -= OnButtonToggleClicked;
+            Elements.ResetRotationButtonContainer.ExamplesButton.clicked -= OnButtonResetClicked;
+            Elements.ExampleSpinner.BackButtonContainer.ExamplesButton.clicked -= RemoveView;
         }
-
-        protected override void OnDestroy()
-        {
-            _spinner.UnregisterValueChangedCallback(OnSpinnerValueChanged);
-            _slider.UnregisterValueChangedCallback(OnSliderValueChanged);
-            _buttonToggle.clicked -= OnButtonToggleClicked;
-            _buttonReset.clicked -= OnButtonResetClicked;
-            
-            base.OnDestroy();
-        }
-
+        
         private void OnSpinnerValueChanged(ChangeEvent<bool> evt)
         {
             Debug.Log(evt.newValue);
@@ -47,17 +33,17 @@ namespace VCustomComponents.Runtime
         
         private void OnSliderValueChanged(ChangeEvent<float> evt)
         {
-            _spinner.Speed = evt.newValue;
+            Elements.VSpinner.Speed = evt.newValue;
         }
         
         private void OnButtonToggleClicked()
         {
-            _spinner.value = !_spinner.value;
+            Elements.VSpinner.value = !Elements.VSpinner.value;
         }
         
         private void OnButtonResetClicked()
         {
-            _spinner.ResetRotation();
+            Elements.VSpinner.ResetRotation();
         }
     }
 }
