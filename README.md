@@ -5,7 +5,7 @@ Collection of UI Toolkit custom controls.
 
 - [Requirements](#requirements)
 - [Conventions](#conventions)
-- [Controls](#controls)
+- [Custom controls](#customcontrols)
   - [Slider2D](#slider2d)
   - [AnimatedSprite](#animatedsprite)
   - [DropdownCustom & EnumDropdownCustom](#dropdowncustom--enumdropdowncustom)
@@ -33,15 +33,15 @@ Collection of UI Toolkit custom controls.
 
 ## Conventions
 
-In each control's reference below:
+In each custom control below:
 
-- **UXML attributes** can be set in UXML or the UI Builder. Attributes marked *bindable* support [runtime data binding](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-data-binding).
+- Attributes marked *bindable* support [runtime data binding](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-data-binding).
 - **Mandatory styles** must be present in your stylesheet for the control to work correctly.
 - Controls with a `value` property are compatible with [ChangeEvent](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-events/reference/uie-change-events).
 
 ---
 
-## Controls
+## Custom controls
 
 ### Slider2D
 
@@ -613,5 +613,5 @@ Click **Generate files** (or **Generate file**). The window copies the UXML file
 
 - **Editor or runtime:** a UXML file containing `editor-extension-mode="True"` generates its class in the `UserInterfaceGenerator.Editor` namespace. Any other UXML generates it in `UserInterfaceGenerator.Runtime`.
 - **Class name:** the UXML file's name plus `Elements`.
-- **Nested templates:** if the element is a template instance (`<ui:Instance template="Header" ... />`), the property has the type `HeaderElements`, the data bag generated for that template's UXML.
+- **Nested templates:** if the element is a template instance (`<ui:Instance template="Header" ... />`), the property has the type `HeaderElements` and the data bag generated for that template's UXML.
 - **Scope:** elements are looked up only in this UXML, not in nested templates, so the same `_name` can be reused in different UXML files without conflicts.
