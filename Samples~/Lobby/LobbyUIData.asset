@@ -39,3 +39,5 @@ MonoBehaviour:
     <Name>k__BackingField: Spinner
   - <ViewTypeName>k__BackingField: Samples.Tooltip
     <Name>k__BackingField: Tooltip
+  - <ViewTypeName>k__BackingField: Samples.RegionView
+    <Name>k__BackingField: Region

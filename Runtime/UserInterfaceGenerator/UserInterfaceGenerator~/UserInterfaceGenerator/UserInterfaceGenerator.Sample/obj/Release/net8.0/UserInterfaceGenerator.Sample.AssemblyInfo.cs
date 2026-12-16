@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserInterfaceGenerator.Sample")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70e1cf0330119c3d2ff47a98ea6ce135c8e2f62e")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserInterfaceGenerator.Sample")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserInterfaceGenerator.Sample")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

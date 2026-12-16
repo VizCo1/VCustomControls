@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Samples/Examples/Region/Region.uss?fileID=7433441132597879392&amp;guid=df83414bed792124b8272c181553579e&amp;type=3#Region"/>
+    <ui:VisualElement name="MainContainer" class="region-container">
+        <ui:Label text="Region A" class="description-label region-label"/>
+    </ui:VisualElement>
+</ui:UXML>

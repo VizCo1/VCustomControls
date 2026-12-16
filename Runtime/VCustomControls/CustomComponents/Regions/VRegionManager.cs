@@ -86,7 +86,7 @@ namespace VCustomComponents.Runtime
                 throw new Exception("No PanelRenderer attached to " + prefab.name);
             
             if (!Views.Remove(panelRenderer.visualTreeAsset, out var viewToRemove))
-                throw new Exception("View to remove not found, this must not happen");
+                return;
             
             PanelToRegion.Remove(panelRenderer);
             
