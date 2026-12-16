@@ -28,7 +28,7 @@ Collection of UI Toolkit custom controls.
 
 ## Requirements
 
-- Unity 6000.7.0f1. Other versions aren't guaranteed to work with every control.
+- Unity 6000.7.0f1. Other versions aren't guaranteed to work with every custom control.
 - [DOTween](https://dotween.demigiant.com/): only required by [ScrollViewAnimated](#scrollviewanimated).
 
 ## Conventions
