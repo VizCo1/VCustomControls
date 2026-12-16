@@ -458,6 +458,18 @@ Divides a menu into regions. Each region loads another view (a prefab with a `Pa
 | --- | --- | --- |
 | `VRegionClass` | `region` | The region. |
 
+**Mandatory styles**
+
+```css
+.region {
+    flex-grow: 1;
+}
+
+.region > * {
+    flex-grow: 1;
+}
+```
+
 #### VRegionInitializeEvent
 
 Sent to the `VRegion` once its view has loaded. `ViewGameObject` is the instantiated view's GameObject, so you can get a component from it and pass it data.
