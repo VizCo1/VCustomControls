@@ -32,7 +32,7 @@
             <AttributeOverrides element-name="_ExamplesFloatField" label="Duration" max-length="6" value="1"/>
         </ui:Instance>
     </ui:VisualElement>
-    <VCustomComponents.Runtime.VScrollViewAnimated name="_VScrollViewAnimatedHorizontal" mode="Horizontal" class="scroll-view-animated-example">
+    <VCustomComponents.Runtime.VScrollViewAnimated name="_VScrollViewAnimatedHorizontal" mode="Horizontal" stop-animation-when-scrolling="true" class="scroll-view-animated-example">
         <ui:Instance template="ExamplesButton" class="examples-button-container-animated-horizontal">
             <AttributeOverrides element-name="_ExamplesButton" text="A"/>
         </ui:Instance>
