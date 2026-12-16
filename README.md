@@ -4,7 +4,7 @@ Collection of UI Toolkit custom controls.
 ## Contents
 
 - [Requirements](#requirements)
-- [Quick start](#quick-start)
+- [Conventions](#conventions)
 - [Controls](#controls)
   - [Slider2D](#slider2d)
   - [AnimatedSprite](#animatedsprite)
@@ -28,10 +28,10 @@ Collection of UI Toolkit custom controls.
 
 ## Requirements
 
-- Unity 6000.7.0f1 (It's not guaranteed that some custom controls behave well in different versions)
+- Unity 6000.7.0f1. Other versions aren't guaranteed to work with every control.
 - [DOTween](https://dotween.demigiant.com/): only required by [ScrollViewAnimated](#scrollviewanimated).
 
-## Quick start
+## Conventions
 
 In each control's reference below:
 
@@ -324,15 +324,15 @@ A ScrollView that scrolls smoothly to its children.
 
 **Public methods**
 
-- Smoothly scrolls to the given element:
+```csharp
+public void AnimatedScrollTo(
+    VisualElement element,
+    float maxDuration,
+    VAnimatedScrollType animatedScrollType = VAnimatedScrollType.Default,
+    Ease ease = Ease.Linear)
+```
 
-  ```csharp
-  public void AnimatedScrollTo(
-      VisualElement element,
-      float maxDuration,
-      VAnimatedScrollType animatedScrollType = VAnimatedScrollType.Default,
-      Ease ease = Ease.Linear)
-  ```
+- `AnimatedScrollTo`: Smoothly scrolls to the given element.
 
 ### ScrollViewInfinite
 
@@ -411,7 +411,7 @@ Adds runtime tooltips.
 - `void Hide()`: Hides the tooltip.
 - `bool TryHide()`: Tries to hide the tooltip.
 
-**VTooltipManager**
+#### VTooltipManager
 
 Handles the logic that makes tooltips global (one per panel and class).
 
@@ -436,6 +436,7 @@ Divides a menu into regions. Each region loads another view (a prefab with a `Pa
 
 1. When the `VRegion` attaches to a panel, it waits one frame and then asks `VRegionManager` to add the view.
 2. `VRegionManager` instantiates the prefab as a child of the parent view's GameObject.
+3. When the new view's UI loads, its root element is added to the region.
 4. A [`VRegionInitializeEvent`](#vregioninitializeevent) is sent to the region so the parent view can pass data to the new view.
 5. When the `VRegion` detaches from the panel, the instantiated view is destroyed.
 
@@ -503,7 +504,9 @@ Sends custom events after an input.
 | --- | --- | --- |
 | `VCustomEventPanelClass` | `custom-event-panel` | The custom event panel. |
 
-**VCustomEventManager**
+#### VCustomEventManager
+
+Handles the logic that makes the `VInputActionUI` global (one per panel).
 
 ```csharp
 public static bool TryGetInputActionUI(this IPanel panel, out VInputActionUI inputAction);
@@ -536,7 +539,15 @@ Input-related events. See the `VInputActionUI` Input Action Asset.
 
 ## UserInterfaceGenerator
 
-A source generator that creates a **data bag** class for each UXML file. A data bag gives you typed properties for every element marked with a `_` prefix, so you don't need to call `Q<T>("name")` or keep element-name strings in your code. It works for both Runtime and Editor UI.
+A source generator that creates a **data bag** class for each UXML file. A data bag gives you typed properties for every element marked with a `_` prefix, so you don't need to call `Q<T>("name")` or keep element-name strings in your code. It works for both Editor and runtime UI.
+
+### How it works
+
+1. In your UXML, prefix the `name` of every element you want to access with `_`.
+2. The generator reads copies of your UXML files (see [Regenerating the data bags](#regenerating-the-data-bags)) and generates a `<UxmlName>Elements` class for each one.
+3. Create the class with the UXML's root element and its `VisualTreeAsset`. Each marked element is exposed as a property named after the element, without the `_`.
+
+For example, given this UXML:
 
 ```xml
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
@@ -560,6 +571,8 @@ namespace UserInterfaceGenerator.Runtime
 }
 ```
 
+Then use it like this:
+
 ```csharp
 var elements = new MainMenuElements(rootElement, visualTreeAsset);
 elements.PlayButton.clicked += OnPlay;
@@ -567,13 +580,6 @@ elements.Header.BackButton.clicked += OnBack;   // nested data bag
 ```
 
 In the samples, `BaseView<TElements>` creates the data bag for you and exposes it as `Elements`.
-
-### Rules
-
-- **Runtime or Editor:** a UXML file containing `editor-extension-mode="True"` generates its class in the `UserInterfaceGenerator.Editor` namespace. Any other UXML generates it in `UserInterfaceGenerator.Runtime`.
-- **Class name:** the UXML file's name plus `Elements`.
-- **Nested templates:** if the element is a template instance (`<ui:Instance template="Header" ... />`), the property has the type `HeaderElements`, the data bag generated for that template's UXML.
-- **Scope:** elements are looked up only in this UXML, not in nested templates, so the same `_name` can be reused in different UXML files without conflicts.
 
 ### Setup
 
@@ -602,3 +608,10 @@ Click **Generate files** (or **Generate file**). The window copies the UXML file
 
 > [!NOTE]
 > The copy is named after the UXML's file name only. Two UXML files with the same name in different folders overwrite each other's copy, so keep UXML file names unique.
+
+### Rules
+
+- **Editor or runtime:** a UXML file containing `editor-extension-mode="True"` generates its class in the `UserInterfaceGenerator.Editor` namespace. Any other UXML generates it in `UserInterfaceGenerator.Runtime`.
+- **Class name:** the UXML file's name plus `Elements`.
+- **Nested templates:** if the element is a template instance (`<ui:Instance template="Header" ... />`), the property has the type `HeaderElements`, the data bag generated for that template's UXML.
+- **Scope:** elements are looked up only in this UXML, not in nested templates, so the same `_name` can be reused in different UXML files without conflicts.
