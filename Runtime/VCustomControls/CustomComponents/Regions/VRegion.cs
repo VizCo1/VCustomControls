@@ -24,8 +24,10 @@ namespace VCustomComponents.Runtime
             if (IsEditorOrPreview())
                 return;
             
+            if (!VRegionManager.RemoveRegionView(VisualTreeAssetPrefab))
+                return;
+            
             UnregisterCallback<DetachFromPanelEvent>(DetachedFromPanel);
-            VRegionManager.RemoveRegionView(VisualTreeAssetPrefab);
         }
         
         private void AttachedToPanel(AttachToPanelEvent evt)
@@ -33,13 +35,13 @@ namespace VCustomComponents.Runtime
             if (IsEditorOrPreview())
                 return;
             
-            UnregisterCallback<AttachToPanelEvent>(AttachedToPanel);
-            
             if (!VisualTreeAssetPrefab)
                 return;
             
             // We want to add the view in AttachToPanel, but we have to wait 1 frame
             schedule.Execute(AddViewDelayed);
+            
+            UnregisterCallback<AttachToPanelEvent>(AttachedToPanel);
         }
         
         private void AddViewDelayed()

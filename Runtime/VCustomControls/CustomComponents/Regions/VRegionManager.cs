@@ -80,17 +80,19 @@ namespace VCustomComponents.Runtime
             regionElement.SendEvent(pooled);
         }
 
-        public static void RemoveRegionView(GameObject prefab)
+        public static bool RemoveRegionView(GameObject prefab)
         {
+            Debug.Log(prefab.name + " removed");
             if (!prefab.TryGetComponent<PanelRenderer>(out var panelRenderer))
                 throw new Exception("No PanelRenderer attached to " + prefab.name);
             
             if (!Views.Remove(panelRenderer.visualTreeAsset, out var viewToRemove))
-                return;
+                return false;
             
             PanelToRegion.Remove(panelRenderer);
-            
             Object.Destroy(viewToRemove.gameObject);
+
+            return true;
         }
     }   
 }
