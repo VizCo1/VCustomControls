@@ -28,7 +28,7 @@ namespace Samples
             {
                 if (Instance == this) 
                     return;
-
+                
                 // Pass views to the persistent UIManager
                 views = GetComponentsInChildren<PanelRenderer>(true);
                 foreach (var view in views)
@@ -38,7 +38,7 @@ namespace Samples
                 
                 VRegionManager.Init(views);
                 Destroy(gameObject);
-
+                
                 return;
             }
             
@@ -130,7 +130,7 @@ namespace Samples
             
             _viewRoot = new GameObject(ViewRootName).transform;
             _viewRootScene = _viewRoot.gameObject.scene;
-
+            
             return _viewRoot;
         }
     }
