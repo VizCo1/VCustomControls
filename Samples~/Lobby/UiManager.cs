@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VCustomComponents.Runtime;
 
@@ -16,26 +17,52 @@ namespace Samples
         public static UIManager Instance { get; private set; }
         
         private Transform _viewRoot;
+        private Scene? _viewRootScene;
         private Stack<BaseView> _viewStack;
         
         private void Awake()
         {
+            PanelRenderer[] views;
+            
             if (Instance)
+            {
+                if (Instance == this) 
+                    return;
+
+                // Pass views to the persistent UIManager
+                views = GetComponentsInChildren<PanelRenderer>(true);
+                foreach (var view in views)
+                {
+                    view.transform.SetParent(GetViewParent());
+                }
+                
+                VRegionManager.Init(views);
+                Destroy(gameObject);
+
                 return;
+            }
             
             Instance = this;
             
             DontDestroyOnLoad(this);
             
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
+            
             _viewStack = new Stack<BaseView>();
             
-            var views = GetComponentsInChildren<PanelRenderer>(true);
+            views = GetComponentsInChildren<PanelRenderer>(true);
             foreach (var view in views)
             {
                 view.transform.SetParent(GetViewParent());    
             }
             
             VRegionManager.Init(views);
+        }
+        
+        private void OnDestroy()
+        {
+            if (Instance == this)
+                SceneManager.sceneUnloaded -= OnSceneUnloaded;
         }
         
         public void PushView<T>() where T : BaseView => PushView(viewContainer.GetView<T>());
@@ -84,11 +111,26 @@ namespace Samples
             return true;
         }
         
+        private void OnSceneUnloaded(Scene scene)
+        {
+            if (_viewRootScene != scene)
+                return;
+            
+            _viewStack.Clear();
+            _viewRoot = null;
+            _viewRootScene = null;
+            
+            VRegionManager.Init(Array.Empty<PanelRenderer>());
+        }
+        
         private Transform GetViewParent()
         {
-            if (!_viewRoot)
-                _viewRoot = new GameObject(ViewRootName).transform;
+            if (_viewRoot) 
+                return _viewRoot;
             
+            _viewRoot = new GameObject(ViewRootName).transform;
+            _viewRootScene = _viewRoot.gameObject.scene;
+
             return _viewRoot;
         }
     }
