@@ -82,7 +82,6 @@ namespace VCustomComponents.Runtime
 
         public static bool RemoveRegionView(GameObject prefab)
         {
-            Debug.Log(prefab.name + " removed");
             if (!prefab.TryGetComponent<PanelRenderer>(out var panelRenderer))
                 throw new Exception("No PanelRenderer attached to " + prefab.name);
             
