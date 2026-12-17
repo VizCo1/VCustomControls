@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -7,7 +8,8 @@ using VCustomComponents.Runtime;
 
 namespace Samples
 {
-    public class UIManager : MonoBehaviour
+    [AutoStaticsCleanup]
+    public partial class UIManager : MonoBehaviour
     {
         private const string ViewRootName = "ViewRoot";
         
