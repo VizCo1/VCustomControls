@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Samples/Examples/Region/Region.uss?fileID=7433441132597879392&amp;guid=df83414bed792124b8272c181553579e&amp;type=3#Region"/>
+    <ui:VisualElement name="MainContainer" class="region-container" style="padding-top: 4px; padding-right: 4px; padding-bottom: 4px; padding-left: 4px;">
+        <ui:Label text="Region B" class="description-label region-label"/>
+        <VCustomComponents.Runtime.VRegion name="RegionC" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/Region/RegionC.prefab?fileID=8522170467148078588&amp;guid=3f5571954845a7f4cada695a50c3279e&amp;type=3#RegionC"/>
+        <VCustomComponents.Runtime.VRegion name="RegionD" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/Region/RegionD.prefab?fileID=8522170467148078588&amp;guid=f682027db5baa4a44914cf3ab04b0cd4&amp;type=3#RegionD"/>
+    </ui:VisualElement>
+</ui:UXML>

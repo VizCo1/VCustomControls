@@ -15,6 +15,7 @@
 .row-container {
     flex-direction: row;
     margin: 0 0 8px 0;
+    flex-shrink: 0;
 }
 
 .row-button {

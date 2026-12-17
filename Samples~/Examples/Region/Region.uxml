@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="273108428">
+    <ui:Template name="ExamplesTabView" src="project://database/Assets/Samples/Examples/ExamplesTabView.uxml?fileID=9197481963319205126&amp;guid=399537c2bfb4d2a499ce312e7294b9ef&amp;type=3#ExamplesTabView"/>
+    <ui:Template name="ExamplesTemplate" src="project://database/Assets/Samples/Examples/ExamplesTemplate.uxml?fileID=9197481963319205126&amp;guid=9a93183587d0ae745bba6f7c2b9b7ce2&amp;type=3#ExamplesTemplate"/>
+    <Style src="project://database/Assets/Samples/Examples/Region/Region.uss?fileID=7433441132597879392&amp;guid=df83414bed792124b8272c181553579e&amp;type=3#Region"/>
+    <ui:Instance template="ExamplesTemplate" name="_ExampleRegion" class="examples-template-instance">
+        <AttributeOverrides element-name="DescriptionLabel" text="This custom control allows to easily divide a menu into multiple views. It also works with TabViews"/>
+        <AttributeOverrides element-name="TitleLabel" text="VRegion"/>
+        <ui:Instance template="ExamplesTabView" name="RegionTabView" style="flex-grow: 1;">
+            <ui:Tab label="Region A" name="RegionATab">
+                <VCustomComponents.Runtime.VRegion name="RegionA" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/Region/RegionA.prefab?fileID=8522170467148078588&amp;guid=ce4d10c913887e94c8cac1af2ebcb098&amp;type=3#RegionA"/>
+            </ui:Tab>
+            <ui:Tab label="Region B" name="RegionBTab">
+                <VCustomComponents.Runtime.VRegion name="RegionB" visual-tree-asset-prefab="project://database/Assets/Samples/Examples/Region/RegionB.prefab?fileID=8522170467148078588&amp;guid=249059b56c751384c8fb01b7158d5815&amp;type=3#RegionB"/>
+            </ui:Tab>
+        </ui:Instance>
+    </ui:Instance>
+</ui:UXML>

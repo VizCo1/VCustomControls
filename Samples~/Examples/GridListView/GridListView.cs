@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UserInterfaceGenerator.Runtime;
 
-namespace VCustomComponents.Runtime
+namespace Samples
 {
-    public class GridListView : ViewBase
+    public class GridListView : BaseView<GridListViewElements>
     {
         [SerializeField]
         private int _columns;
@@ -11,15 +12,11 @@ namespace VCustomComponents.Runtime
         [SerializeField]
         private int _rows;
         
-        private VGridListView _gridListView;
-
-        protected override void Start()
+        protected override void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement)
         {
-            base.Start();
+            Elements.GridListViewExample.BackButtonContainer.ExamplesButton.clicked += RemoveView;
 
-            _gridListView = Root.Q<VGridListView>();
-            
-            _gridListView.BindCell = BindCell;
+            Elements.GridListView.BindCell = BindCell;
             
             var grid = new int[_rows, _columns];
             var cellIndex = 0;
@@ -30,8 +27,13 @@ namespace VCustomComponents.Runtime
                     grid[y, x] = cellIndex++;
                 }
             }
-
-            _gridListView.BindToGrid(grid);
+            
+            Elements.GridListView.BindToGrid(grid);
+        }
+        
+        protected void OnDestroy()
+        {
+            Elements.GridListViewExample.BackButtonContainer.ExamplesButton.clicked -= RemoveView;
         }
 
         private void BindCell(VisualElement visualElement, int index)

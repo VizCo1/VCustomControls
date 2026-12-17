@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a45a2e7aa674c408282b4a169e665a, type: 3}
+  m_Name: LobbyUIData
+  m_EditorClassIdentifier: Assembly-CSharp::LobbyEntryData
+  <LobbyEntryUIData>k__BackingField:
+  - <ViewTypeName>k__BackingField: Samples.AnimatedSprite
+    <Name>k__BackingField: Animated sprite
+  - <ViewTypeName>k__BackingField: Samples.DropdownCustom
+    <Name>k__BackingField: Custom dropdown
+  - <ViewTypeName>k__BackingField: Samples.EnumDropdownCustom
+    <Name>k__BackingField: Custom enum dropdown
+  - <ViewTypeName>k__BackingField: Samples.GridListView
+    <Name>k__BackingField: Grid list view
+  - <ViewTypeName>k__BackingField: Samples.RadialMenuView
+    <Name>k__BackingField: Radial menu
+  - <ViewTypeName>k__BackingField: Samples.RadialSlider
+    <Name>k__BackingField: Radial slider
+  - <ViewTypeName>k__BackingField: Samples.Rotator
+    <Name>k__BackingField: Rotator
+  - <ViewTypeName>k__BackingField: Samples.ScrollableLabel
+    <Name>k__BackingField: Scrollable label
+  - <ViewTypeName>k__BackingField: Samples.ScrollAnimated
+    <Name>k__BackingField: Animated scroll view
+  - <ViewTypeName>k__BackingField: Samples.ScrollInfinite
+    <Name>k__BackingField: Infinite scroll view
+  - <ViewTypeName>k__BackingField: Samples.Slider2D
+    <Name>k__BackingField: Slider2D
+  - <ViewTypeName>k__BackingField: Samples.Spinner
+    <Name>k__BackingField: Spinner
+  - <ViewTypeName>k__BackingField: Samples.Tooltip
+    <Name>k__BackingField: Tooltip
+  - <ViewTypeName>k__BackingField: Samples.RegionView
+    <Name>k__BackingField: Region
