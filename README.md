@@ -599,6 +599,7 @@ In the samples, `BaseView<TElements>` creates the data bag for you and exposes i
 
 Data bags are generated only inside two assemblies, `UserInterfaceGenerator.Runtime` and `UserInterfaceGenerator.Editor`:
 
+- Empty the SourceGenerationFiles folder from the package, it's used for the sample
 - Create these assemblies in your project.
 - Both assemblies must reference the assemblies that define the controls your UXML uses (for example, this package's controls). Otherwise the generated code won't compile.
 
