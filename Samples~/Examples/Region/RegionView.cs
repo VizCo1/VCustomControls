@@ -7,7 +7,12 @@ namespace Samples
     {
         protected override void OnUIReload(PanelRenderer panelRenderer, VisualElement rootElement)
         {
-            
+            Elements.ExampleRegion.BackButtonContainer.ExamplesButton.clicked += RemoveView;
+        }
+        
+        private void OnDestroy()
+        {
+            Elements.ExampleRegion.BackButtonContainer.ExamplesButton.clicked -= RemoveView;
         }
     }
 }
