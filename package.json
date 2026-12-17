@@ -2,7 +2,7 @@
   "name": "com.vizcodev.vcustomcontrols",
   "version": "2.0.0",
   "displayName": "VCustomControls",
-  "description": "Collection of UI Toolkit custom controls, plus a source generator for typed access to UXML elements. ScrollViewAnimated requires DoTween.",
+  "description": "Collection of UI Toolkit custom components, plus a source generator for typed access to UXML elements. ScrollViewAnimated requires DoTween.",
   "unity": "6000.7",
   "unityRelease": "0f1",
   "license": "Unlicense",
