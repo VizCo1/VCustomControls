@@ -429,6 +429,8 @@ public static bool TryUnregisterTooltip(this IPanel panel, string tooltipClass);
 
 Divides a menu into regions. Each region loads another view (a prefab with a `PanelRenderer`) at runtime and places its UI inside the region, so a menu can be built from independent views.
 
+![VRegion](ReadmeImages~/Region.webp)
+
 > [!NOTE]
 > Regions only work in Play mode. In the Editor and in preview contexts the region stays empty.
 
