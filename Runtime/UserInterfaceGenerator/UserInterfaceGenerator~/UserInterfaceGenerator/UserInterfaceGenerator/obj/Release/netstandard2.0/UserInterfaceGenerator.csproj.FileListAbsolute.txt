@@ -8,3 +8,4 @@ C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerato
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator\obj\Release\netstandard2.0\UserInterfaceGenerator.csproj.CoreCompileInputs.cache
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator\obj\Release\netstandard2.0\UserInterfaceGenerator.dll
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator\obj\Release\netstandard2.0\UserInterfaceGenerator.pdb
+C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator\obj\Release\netstandard2.0\UserInterfaceGenerator.sourcelink.json

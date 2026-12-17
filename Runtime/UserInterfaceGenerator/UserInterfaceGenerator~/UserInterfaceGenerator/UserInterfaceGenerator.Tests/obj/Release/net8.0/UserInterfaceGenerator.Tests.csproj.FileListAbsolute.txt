@@ -209,3 +209,4 @@ C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerato
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Tests\obj\Release\net8.0\UserInterfaceGenerator.Tests.pdb
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Tests\obj\Release\net8.0\UserInterfaceGenerator.Tests.genruntimeconfig.cache
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Tests\obj\Release\net8.0\ref\UserInterfaceGenerator.Tests.dll
+C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Tests\obj\Release\net8.0\UserInterfaceGenerator.Tests.sourcelink.json

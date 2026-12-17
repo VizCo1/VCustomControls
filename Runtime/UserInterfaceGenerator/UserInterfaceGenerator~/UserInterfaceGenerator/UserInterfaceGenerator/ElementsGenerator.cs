@@ -85,7 +85,7 @@ public class ElementsGenerator : IIncrementalGenerator
         AppendLine("{");
         indent++;
 
-        AppendLine($"public class {fileName}");
+        AppendLine($"public sealed class {fileName}");
         AppendLine("{");
         indent++;
 
@@ -109,11 +109,11 @@ public class ElementsGenerator : IIncrementalGenerator
 
             if (elementTypeTemplate == string.Empty)
             {
-                AppendLine($"public {elementType} {elementName} {{ get; private set; }}");
+                AppendLine($"public {elementType} {elementName} {{ get; }}");
             }
             else
             {
-                AppendLine($"public {elementTypeTemplate} {elementName} {{ get; private set; }}");
+                AppendLine($"public {elementTypeTemplate} {elementName} {{ get; }}");
             }
 
             AppendLine();

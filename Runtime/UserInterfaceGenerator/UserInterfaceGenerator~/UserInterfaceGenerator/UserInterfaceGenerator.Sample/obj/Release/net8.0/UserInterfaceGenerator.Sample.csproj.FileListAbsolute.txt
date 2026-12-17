@@ -9,3 +9,5 @@ C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerato
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Sample\obj\Release\net8.0\refint\UserInterfaceGenerator.Sample.dll
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Sample\obj\Release\net8.0\UserInterfaceGenerator.Sample.pdb
 C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Sample\obj\Release\net8.0\ref\UserInterfaceGenerator.Sample.dll
+C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Sample\obj\Release\net8.0\UserInterfaceGenerator.Sample.sourcelink.json
+C:\ProyectosPersonales\Unity\VCustomControl\Assets\Runtime\UserInterfaceGenerator\UserInterfaceGenerator~\UserInterfaceGenerator\UserInterfaceGenerator.Sample\obj\Release\net8.0\UserInte.839D6CE4.Up2Date
